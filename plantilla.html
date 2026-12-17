@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Para Laura</title>
+<meta name="description" content="Una carta, una hoja a la vez.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f1f22">
+<meta property="og:title" content="Para Laura">
+<meta property="og:description" content="Una carta, una hoja a la vez.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%89%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg-1:#1f1f22; --bg-2:#3a3a3f;
+    --paper:#f3f2ef; --paper-2:#e7e6e2;
+    --ink:#38383b; --ink-soft:#6d6d72; --silver:#a3a3a8; --line:#cfcecb;
+    --serif:"Iowan Old Style","Palatino",Georgia,"Times New Roman",serif;
+    --script:"Snell Roundhand","Apple Chancery","Brush Script MT",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    font-family:var(--serif);color:var(--ink);
+    background:radial-gradient(ellipse at 50% 30%,var(--bg-2) 0%,var(--bg-1) 70%) fixed;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    height:100vh;height:100dvh;
+    -webkit-user-select:none;user-select:none;
+  }
+  .st{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+
+  /* ---------- Libro ---------- */
+  .book{position:relative;width:88vw;max-width:430px;height:78vh;max-height:700px;perspective:2200px}
+  .book::before{
+    content:"";position:absolute;top:6px;right:-7px;bottom:-6px;left:4px;
+    background:var(--paper-2);border-radius:4px 10px 10px 4px;
+    box-shadow:2px 2px 0 #d8d7d3,4px 4px 0 #cbcac6,6px 5px 0 #bfbebb,0 25px 50px rgba(0,0,0,.55);
+  }
+  .page{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    transform-origin:left center;
+    transition:transform .9s cubic-bezier(.645,.045,.355,1),opacity .2s ease 0s;
+  }
+  /*FLIP*/{
+    transform:rotateY(-180deg);opacity:0;pointer-events:none;
+    transition:transform .9s cubic-bezier(.645,.045,.355,1),opacity .3s ease .4s;
+  }
+  .face{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    border-radius:3px 10px 10px 3px;overflow:hidden;
+  }
+  .front{
+    background:
+      radial-gradient(circle at 20% 15%,rgba(255,255,255,.7),transparent 55%),
+      radial-gradient(circle at 85% 90%,rgba(0,0,0,.04),transparent 50%),
+      linear-gradient(90deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.03) 4%,transparent 9%),
+      var(--paper);
+  }
+  .back{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(0,0,0,.12),transparent 12%),var(--paper-2)}
+  .tap{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;cursor:pointer}
+
+  .inner{position:absolute;top:0;right:0;bottom:0;left:0;padding:6.5% 6.5% 12.5% 8.5%;display:flex;flex-direction:column}
+  .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding-bottom:1.2em;line-height:1.45;font-size:15px;font-size:calc(var(--k,1) * min(2.05vh, 4.05vw))}
+  .content::-webkit-scrollbar{width:3px}.content::-webkit-scrollbar-thumb{background:#bdbcb8;border-radius:3px}
+  .content p{margin-bottom:.65em;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  .content p:last-child{margin-bottom:0}
+  .content h2{font-weight:500;font-size:1.35em;line-height:1.2;text-align:center;margin-bottom:.7em}
+  .content h3{font-style:italic;font-weight:500;font-size:1.1em;color:var(--ink-soft);margin:.2em 0 .5em;text-align:center}
+  .ornament{text-align:center;color:var(--silver);letter-spacing:.6em;font-size:.8em;margin:.2em 0 .9em}
+  .more{color:var(--ink-soft);letter-spacing:.08em;text-transform:none;font-style:italic;font-size:13px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(3px)}}
+  .footer{
+    position:absolute;left:9%;right:7%;bottom:3.2%;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;color:var(--silver);letter-spacing:.12em;text-transform:uppercase;
+    border-top:1px solid var(--line);padding-top:8px;
+  }
+  .letter-head{text-align:center;margin-bottom:.5em}
+  .letter-badge{
+    width:2.9em;height:2.9em;margin:.2em auto .15em;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--silver);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line);
+    font-size:1.5em;font-weight:500;
+  }
+  .letter-word{font-family:var(--script);font-size:2.1em;line-height:1.1;color:#4a4a4e}
+  .letter-day{font-size:.72em;letter-spacing:.25em;text-transform:uppercase;color:var(--silver)}
+
+  /* ---------- Portada ---------- */
+  .cover .front{
+    background:
+      radial-gradient(circle at 30% 20%,rgba(255,255,255,.08),transparent 60%),
+      linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.1) 5%,transparent 10%),
+      linear-gradient(160deg,#55555b,#2e2e32);
+    color:#ececec;
+  }
+  .cover .frame{
+    position:absolute;top:18px;right:16px;bottom:18px;left:24px;
+    border:1px solid rgba(255,255,255,.25);border-radius:4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  }
+  .cover small{letter-spacing:.4em;text-transform:uppercase;font-size:12px;color:#bdbdc2}
+  .cover h1{font-family:var(--script);font-weight:400;font-size:58px;line-height:1;margin:14px 0 6px}
+  .cover .sub{font-style:italic;font-size:18px;color:#cfcfd3}
+  .letters{display:flex;justify-content:center;margin-top:34px}
+  .letters span{
+    width:23px;height:34px;margin:0 2px;display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.18);
+  }
+  .letters span.on{color:#fff;border-bottom-color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55)}
+  .letters .gap{width:8px;border:none}
+  .cover .hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:13px;color:#9d9da2;font-style:italic}
+
+  .soon-c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink-soft);font-size:17px}
+  .soon .big{font-family:var(--script);font-size:40px;color:#56565a;margin-bottom:10px}
+  .soon .next{
+    margin-top:22px;width:70px;height:70px;border-radius:50%;border:1px dashed var(--silver);
+    display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--silver);
+  }
+
+  /* ---------- Controles ---------- */
+  .controls{margin-top:18px;height:52px;color:#c9c9cd}
+  .nav{display:none;align-items:center}
+  /*NAV*/{display:flex}
+  .arrow{
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);
+    color:#eee;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .arrow:active{background:rgba(255,255,255,.18)}
+  .arrow.off{opacity:.2;cursor:default}
+  .counter{min-width:120px;text-align:center;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<!--RADIOS-->
+
+<div class="book">
+<!--PAGES-->
+</div>
+
+<div class="controls">
+<!--NAVS-->
+</div>
+
+<script>
+// Opcional: si el navegador ejecuta JavaScript, también se puede deslizar con el dedo y usar el teclado.
+(function(){
+  var r = document.querySelectorAll('.st');
+  function ir(d){
+    for (var i=0;i<r.length;i++) if (r[i].checked){ var j=i+d; if (j>=0&&j<r.length) r[j].checked=true; return; }
+  }
+  var x0=null,y0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) ir(dx<0?1:-1); x0=null;
+  },{passive:true});
+  function ajustar(){
+    var cs=document.querySelectorAll('.page:not(.cover):not(.soon) .content');
+    for(var i=0;i<cs.length;i++){var c=cs[i];c.style.fontSize='';var f=parseFloat(getComputedStyle(c).fontSize);
+      while(c.scrollHeight>c.clientHeight+1&&f>13.5){f-=.5;c.style.fontSize=f+'px';}}
+  }
+  ajustar(); window.addEventListener('resize',ajustar);
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')ir(1); if(e.key==='ArrowLeft')ir(-1); });
+})();
+</script>
+</body>
+</html>

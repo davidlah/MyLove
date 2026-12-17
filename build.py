@@ -1,0 +1,142 @@
+# Genera index.html a partir de las hojas de abajo.
+# Uso: python3 build.py
+# El HTML resultante NO depende de JavaScript (el visor de archivos del iPhone no lo ejecuta):
+# el paso de hojas se hace con radios + CSS. El JS solo agrega el deslizar con el dedo si está disponible.
+
+import html, math, pathlib, re
+
+NOMBRE = "LAURA RUIZ"
+TOTAL_HOJAS = 10
+
+HOJAS = [
+    {
+        "titulo": "Hoy comenzamos tu regalo de cumpleaños",
+        "parrafos": [
+            "Estuve pensando mucho tiempo qué te podría dar y llegué a una conclusión: te quería dar algo que no se pudiera comprar, y que fuera en varias fases, para ir compensando todos esos cumpleaños en los que no estuve para decirte te amo, animarte y celebrar contigo tu existencia, que es demasiado importante para mí.",
+            "Laura Ruiz… 9 letras… 9 días faltan para tu cumple. 9 días donde te voy a recordar lo importante que eres para mí.",
+            "Cada día lleva una letra y una palabra que comienza por esa letra. Por ejemplo, hoy la L… mañana la A, y así… hasta llegar a tu cumpleaños.",
+        ],
+    },
+    {
+        "letra": "L",
+        "palabra": "Luz",
+        "parrafos": [
+            "La palabra de hoy es Luz (estaba muy difícil con la L, sorry jaja).",
+            "## ¿Por qué luz?",
+            "Luz. Si tuviera que resumir en una sola palabra todo lo que eres y todo lo que provocas en mí, no dudaría un segundo en elegir esa. Porque hay personas que iluminan un instante, y luego estás tú, que llegaste para cambiar por completo la claridad de mi vida.",
+            "Tienes la sonrisa más hermosa que existe, una de esas que no solo se ven, sino que se sienten y lo transforman todo a su alrededor. No importa qué tan pesado haya sido el mundo afuera ni qué momento esté atravesando yo por dentro; basta tu sola presencia para que el ruido se calme y el alma me vuelva a sonreír. Tienes ese don inexplicable de tomar el día más gris, más oscuro o más difícil, y convertirlo en un lugar alegre, cálido y lleno de sentido con apenas mirarme o estar cerca.",
+        ],
+    },
+    {
+        "letra": "A",
+        "palabra": "Auténtica",
+        "parrafos": [
+            "Auténtica. Pocas palabras podrían hacerle tanta justicia a quien eres, porque en un mundo que suele repetirse, llenarse de apariencias y parecerse demasiado, tú tienes la virtud de ser completamente irrepetible. Eres una mujer extraordinariamente hermosa, de esas que roban el aliento con solo llegar; pero lo que de verdad cautiva es todo lo que guardas detrás de esa belleza: tu manera genuina de pensar, de sentir y de habitar la vida siendo siempre fiel a ti misma.",
+            "Me fascina escucharte porque contigo ninguna conversación es vacía ni pasajera. Siempre tienes algo interesante por decir, una idea distinta, un comentario inesperado o una forma tan propia de mirar las cosas que me atrapa y me deja queriendo oírte un rato más. Y al mismo tiempo, tienes esa magia tan tuya de sacarme una sonrisa o hacerme reír a carcajadas sin importar qué tan difícil, pesado o extraño esté siendo el momento; basta un instante contigo para que todo vuelva a sentirse ligero.",
+            "No hay nadie como tú. De verdad, no existe nadie capaz de hacerme sentir tan bonito como lo haces tú con tus gestos, tu ternura, tus palabras y esa manera tan sincera de querer. A tu lado me siento cuidado, valorado y profundamente feliz, como si entre tanta gente hubiera encontrado justo el lugar donde quiero quedarme.",
+            "Gracias por existir sin disfraces ni imitaciones… gracias por ser tan real, tan inolvidable y tan auténtica.",
+        ],
+    },
+]
+
+# ---------------------------------------------------------------------------
+
+e = html.escape
+letras_nombre = [c for c in NOMBRE if c != " "]
+reveladas = sum(1 for h in HOJAS if h.get("letra"))
+
+
+def portada():
+    i, spans = 0, []
+    for c in NOMBRE:
+        if c == " ":
+            spans.append('<span class="gap"></span>')
+        else:
+            spans.append(f'<span class="{"on" if i < reveladas else ""}">{c}</span>')
+            i += 1
+    return f"""
+      <div class="frame">
+        <small>Un regalo en {len(letras_nombre)} días</small>
+        <h1>Para Laura</h1>
+        <div class="sub">una carta, una hoja a la vez</div>
+        <div class="letters">{''.join(spans)}</div>
+      </div>
+      <div class="hint">toca la portada o las flechas &rarr;</div>"""
+
+
+def hoja(h, n):
+    chars = sum(len(p) for p in h["parrafos"]) + (120 if h.get("letra") else 60)
+    k = max(0.93, min(1.05, math.sqrt(900 / chars)))  # escala de letra para que quepa sin scroll
+    if h.get("letra"):
+        dia = sum(1 for x in HOJAS[:n] if x.get("letra"))
+        head = f"""
+        <div class="letter-head">
+          <div class="letter-day">Día {dia} de {len(letras_nombre)}</div>
+          <div class="letter-badge">{e(h['letra'])}</div>
+          <div class="letter-word">{e(h['palabra'])}</div>
+        </div>
+        <div class="ornament">✦ ✦ ✦</div>"""
+        pie = f"{e(h['letra'])} · {e(h['palabra'])}"
+    else:
+        head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
+        pie = "Para ti"
+    body = "".join(
+        f"<h3>{e(p[3:])}</h3>" if p.startswith("## ") else f"<p>{e(p)}</p>"
+        for p in h["parrafos"]
+    )
+    return f"""
+      <div class="inner"><div class="content" style="--k:{k:.3f}">{head}{body}</div></div>
+      <div class="footer"><span>{pie}</span>{'<span class="more">desliza ↓</span>' if chars > 850 else ''}<span>Hoja {n} de {TOTAL_HOJAS}</span></div>""", pie
+
+
+def proxima():
+    sig = letras_nombre[reveladas] if reveladas < len(letras_nombre) else ""
+    return f"""
+      <div class="inner"><div class="content soon-c">
+        <div class="big">Continuará…</div>
+        <div>La siguiente hoja llega mañana.<br>Guárdame un espacio en tu día.</div>
+        {f'<div class="next">{sig}</div>' if sig else ''}
+      </div></div>"""
+
+
+paginas = [("cover", portada(), "Portada")]
+for i, h in enumerate(HOJAS, 1):
+    contenido, _ = hoja(h, i)
+    paginas.append(("", contenido, f"{i} / {TOTAL_HOJAS}"))
+if len(HOJAS) < TOTAL_HOJAS:
+    paginas.append(("soon", proxima(), "Mañana"))
+
+N = len(paginas)
+
+radios = "\n".join(
+    f'<input type="radio" name="pg" id="p{i}" class="st"{" checked" if i == 0 else ""}>' for i in range(N)
+)
+
+pages_html = []
+for i, (cls, contenido, _) in enumerate(paginas):
+    nxt = f'<label for="p{i+1}" class="tap"></label>' if i == 0 else ""
+    pages_html.append(
+        f'<div class="page pg{i} {cls}" style="z-index:{N - i}">'
+        f'<div class="face front">{contenido}{nxt}</div></div>'
+    )
+
+navs = []
+for i, (_, _, etiqueta) in enumerate(paginas):
+    prev = f'<label for="p{i-1}" class="arrow">&#10094;</label>' if i > 0 else '<span class="arrow off">&#10094;</span>'
+    nxt = f'<label for="p{i+1}" class="arrow">&#10095;</label>' if i < N - 1 else '<span class="arrow off">&#10095;</span>'
+    navs.append(f'<div class="nav nav{i}">{prev}<div class="counter">{etiqueta}</div>{nxt}</div>')
+
+# reglas CSS: en el estado k, las hojas 0..k-1 están volteadas; se muestra el nav k
+flip_sel = ",\n".join(f"#p{k}:checked ~ .book .pg{j}" for k in range(N) for j in range(k))
+nav_sel = ",\n".join(f"#p{k}:checked ~ .controls .nav{k}" for k in range(N))
+
+plantilla = pathlib.Path(__file__).with_name("plantilla.html").read_text(encoding="utf-8")
+salida = (
+    plantilla.replace("/*FLIP*/", flip_sel)
+    .replace("/*NAV*/", nav_sel)
+    .replace("<!--RADIOS-->", radios)
+    .replace("<!--PAGES-->", "\n".join(pages_html))
+    .replace("<!--NAVS-->", "\n".join(navs))
+)
+pathlib.Path(__file__).with_name("index.html").write_text(salida, encoding="utf-8")
+print(f"OK: {N} páginas ({len(HOJAS)} hojas)")

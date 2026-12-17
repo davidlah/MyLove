@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Para Laura</title>
+<meta name="description" content="Una carta, una hoja a la vez.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f1f22">
+<meta property="og:title" content="Para Laura">
+<meta property="og:description" content="Una carta, una hoja a la vez.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%89%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg-1:#1f1f22; --bg-2:#3a3a3f;
+    --paper:#f3f2ef; --paper-2:#e7e6e2;
+    --ink:#38383b; --ink-soft:#6d6d72; --silver:#a3a3a8; --line:#cfcecb;
+    --serif:"Iowan Old Style","Palatino",Georgia,"Times New Roman",serif;
+    --script:"Snell Roundhand","Apple Chancery","Brush Script MT",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    font-family:var(--serif);color:var(--ink);
+    background:radial-gradient(ellipse at 50% 30%,var(--bg-2) 0%,var(--bg-1) 70%) fixed;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    height:100vh;height:100dvh;
+    -webkit-user-select:none;user-select:none;
+  }
+  .st{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+
+  /* ---------- Libro ---------- */
+  .book{position:relative;width:88vw;max-width:430px;height:78vh;max-height:700px;perspective:2200px}
+  .book::before{
+    content:"";position:absolute;top:6px;right:-7px;bottom:-6px;left:4px;
+    background:var(--paper-2);border-radius:4px 10px 10px 4px;
+    box-shadow:2px 2px 0 #d8d7d3,4px 4px 0 #cbcac6,6px 5px 0 #bfbebb,0 25px 50px rgba(0,0,0,.55);
+  }
+  .page{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    transform-origin:left center;
+    transition:transform .9s cubic-bezier(.645,.045,.355,1),opacity .2s ease 0s;
+  }
+  #p1:checked ~ .book .pg0,
+#p2:checked ~ .book .pg0,
+#p2:checked ~ .book .pg1,
+#p3:checked ~ .book .pg0,
+#p3:checked ~ .book .pg1,
+#p3:checked ~ .book .pg2,
+#p4:checked ~ .book .pg0,
+#p4:checked ~ .book .pg1,
+#p4:checked ~ .book .pg2,
+#p4:checked ~ .book .pg3{
+    transform:rotateY(-180deg);opacity:0;pointer-events:none;
+    transition:transform .9s cubic-bezier(.645,.045,.355,1),opacity .3s ease .4s;
+  }
+  .face{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    border-radius:3px 10px 10px 3px;overflow:hidden;
+  }
+  .front{
+    background:
+      radial-gradient(circle at 20% 15%,rgba(255,255,255,.7),transparent 55%),
+      radial-gradient(circle at 85% 90%,rgba(0,0,0,.04),transparent 50%),
+      linear-gradient(90deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.03) 4%,transparent 9%),
+      var(--paper);
+  }
+  .back{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(0,0,0,.12),transparent 12%),var(--paper-2)}
+  .tap{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;cursor:pointer}
+
+  .inner{position:absolute;top:0;right:0;bottom:0;left:0;padding:6.5% 6.5% 12.5% 8.5%;display:flex;flex-direction:column}
+  .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding-bottom:1.2em;line-height:1.45;font-size:15px;font-size:calc(var(--k,1) * min(2.05vh, 4.05vw))}
+  .content::-webkit-scrollbar{width:3px}.content::-webkit-scrollbar-thumb{background:#bdbcb8;border-radius:3px}
+  .content p{margin-bottom:.65em;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  .content p:last-child{margin-bottom:0}
+  .content h2{font-weight:500;font-size:1.35em;line-height:1.2;text-align:center;margin-bottom:.7em}
+  .content h3{font-style:italic;font-weight:500;font-size:1.1em;color:var(--ink-soft);margin:.2em 0 .5em;text-align:center}
+  .ornament{text-align:center;color:var(--silver);letter-spacing:.6em;font-size:.8em;margin:.2em 0 .9em}
+  .more{color:var(--ink-soft);letter-spacing:.08em;text-transform:none;font-style:italic;font-size:13px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(3px)}}
+  .footer{
+    position:absolute;left:9%;right:7%;bottom:3.2%;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;color:var(--silver);letter-spacing:.12em;text-transform:uppercase;
+    border-top:1px solid var(--line);padding-top:8px;
+  }
+  .letter-head{text-align:center;margin-bottom:.5em}
+  .letter-badge{
+    width:2.9em;height:2.9em;margin:.2em auto .15em;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--silver);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line);
+    font-size:1.5em;font-weight:500;
+  }
+  .letter-word{font-family:var(--script);font-size:2.1em;line-height:1.1;color:#4a4a4e}
+  .letter-day{font-size:.72em;letter-spacing:.25em;text-transform:uppercase;color:var(--silver)}
+
+  /* ---------- Portada ---------- */
+  .cover .front{
+    background:
+      radial-gradient(circle at 30% 20%,rgba(255,255,255,.08),transparent 60%),
+      linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.1) 5%,transparent 10%),
+      linear-gradient(160deg,#55555b,#2e2e32);
+    color:#ececec;
+  }
+  .cover .frame{
+    position:absolute;top:18px;right:16px;bottom:18px;left:24px;
+    border:1px solid rgba(255,255,255,.25);border-radius:4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  }
+  .cover small{letter-spacing:.4em;text-transform:uppercase;font-size:12px;color:#bdbdc2}
+  .cover h1{font-family:var(--script);font-weight:400;font-size:58px;line-height:1;margin:14px 0 6px}
+  .cover .sub{font-style:italic;font-size:18px;color:#cfcfd3}
+  .letters{display:flex;justify-content:center;margin-top:34px}
+  .letters span{
+    width:23px;height:34px;margin:0 2px;display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.18);
+  }
+  .letters span.on{color:#fff;border-bottom-color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55)}
+  .letters .gap{width:8px;border:none}
+  .cover .hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:13px;color:#9d9da2;font-style:italic}
+
+  .soon-c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink-soft);font-size:17px}
+  .soon .big{font-family:var(--script);font-size:40px;color:#56565a;margin-bottom:10px}
+  .soon .next{
+    margin-top:22px;width:70px;height:70px;border-radius:50%;border:1px dashed var(--silver);
+    display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--silver);
+  }
+
+  /* ---------- Controles ---------- */
+  .controls{margin-top:18px;height:52px;color:#c9c9cd}
+  .nav{display:none;align-items:center}
+  #p0:checked ~ .controls .nav0,
+#p1:checked ~ .controls .nav1,
+#p2:checked ~ .controls .nav2,
+#p3:checked ~ .controls .nav3,
+#p4:checked ~ .controls .nav4{display:flex}
+  .arrow{
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);
+    color:#eee;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .arrow:active{background:rgba(255,255,255,.18)}
+  .arrow.off{opacity:.2;cursor:default}
+  .counter{min-width:120px;text-align:center;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<input type="radio" name="pg" id="p0" class="st" checked>
+<input type="radio" name="pg" id="p1" class="st">
+<input type="radio" name="pg" id="p2" class="st">
+<input type="radio" name="pg" id="p3" class="st">
+<input type="radio" name="pg" id="p4" class="st">
+
+<div class="book">
+<div class="page pg0 cover" style="z-index:5"><div class="face front">
+      <div class="frame">
+        <small>Un regalo en 9 días</small>
+        <h1>Para Laura</h1>
+        <div class="sub">una carta, una hoja a la vez</div>
+        <div class="letters"><span class="on">L</span><span class="on">A</span><span class="">U</span><span class="">R</span><span class="">A</span><span class="gap"></span><span class="">R</span><span class="">U</span><span class="">I</span><span class="">Z</span></div>
+      </div>
+      <div class="hint">toca la portada o las flechas &rarr;</div><label for="p1" class="tap"></label></div></div>
+<div class="page pg1 " style="z-index:4"><div class="face front">
+      <div class="inner"><div class="content" style="--k:1.050"><h2>Hoy comenzamos tu regalo de cumpleaños</h2><div class="ornament">✦ ✦ ✦</div><p>Estuve pensando mucho tiempo qué te podría dar y llegué a una conclusión: te quería dar algo que no se pudiera comprar, y que fuera en varias fases, para ir compensando todos esos cumpleaños en los que no estuve para decirte te amo, animarte y celebrar contigo tu existencia, que es demasiado importante para mí.</p><p>Laura Ruiz… 9 letras… 9 días faltan para tu cumple. 9 días donde te voy a recordar lo importante que eres para mí.</p><p>Cada día lleva una letra y una palabra que comienza por esa letra. Por ejemplo, hoy la L… mañana la A, y así… hasta llegar a tu cumpleaños.</p></div></div>
+      <div class="footer"><span>Para ti</span><span>Hoja 1 de 10</span></div></div></div>
+<div class="page pg2 " style="z-index:3"><div class="face front">
+      <div class="inner"><div class="content" style="--k:0.975">
+        <div class="letter-head">
+          <div class="letter-day">Día 1 de 9</div>
+          <div class="letter-badge">L</div>
+          <div class="letter-word">Luz</div>
+        </div>
+        <div class="ornament">✦ ✦ ✦</div><p>La palabra de hoy es Luz (estaba muy difícil con la L, sorry jaja).</p><h3>¿Por qué luz?</h3><p>Luz. Si tuviera que resumir en una sola palabra todo lo que eres y todo lo que provocas en mí, no dudaría un segundo en elegir esa. Porque hay personas que iluminan un instante, y luego estás tú, que llegaste para cambiar por completo la claridad de mi vida.</p><p>Tienes la sonrisa más hermosa que existe, una de esas que no solo se ven, sino que se sienten y lo transforman todo a su alrededor. No importa qué tan pesado haya sido el mundo afuera ni qué momento esté atravesando yo por dentro; basta tu sola presencia para que el ruido se calme y el alma me vuelva a sonreír. Tienes ese don inexplicable de tomar el día más gris, más oscuro o más difícil, y convertirlo en un lugar alegre, cálido y lleno de sentido con apenas mirarme o estar cerca.</p></div></div>
+      <div class="footer"><span>L · Luz</span><span class="more">desliza ↓</span><span>Hoja 2 de 10</span></div></div></div>
+<div class="page pg3 " style="z-index:2"><div class="face front">
+      <div class="inner"><div class="content" style="--k:0.930">
+        <div class="letter-head">
+          <div class="letter-day">Día 2 de 9</div>
+          <div class="letter-badge">A</div>
+          <div class="letter-word">Auténtica</div>
+        </div>
+        <div class="ornament">✦ ✦ ✦</div><p>Auténtica. Pocas palabras podrían hacerle tanta justicia a quien eres, porque en un mundo que suele repetirse, llenarse de apariencias y parecerse demasiado, tú tienes la virtud de ser completamente irrepetible. Eres una mujer extraordinariamente hermosa, de esas que roban el aliento con solo llegar; pero lo que de verdad cautiva es todo lo que guardas detrás de esa belleza: tu manera genuina de pensar, de sentir y de habitar la vida siendo siempre fiel a ti misma.</p><p>Me fascina escucharte porque contigo ninguna conversación es vacía ni pasajera. Siempre tienes algo interesante por decir, una idea distinta, un comentario inesperado o una forma tan propia de mirar las cosas que me atrapa y me deja queriendo oírte un rato más. Y al mismo tiempo, tienes esa magia tan tuya de sacarme una sonrisa o hacerme reír a carcajadas sin importar qué tan difícil, pesado o extraño esté siendo el momento; basta un instante contigo para que todo vuelva a sentirse ligero.</p><p>No hay nadie como tú. De verdad, no existe nadie capaz de hacerme sentir tan bonito como lo haces tú con tus gestos, tu ternura, tus palabras y esa manera tan sincera de querer. A tu lado me siento cuidado, valorado y profundamente feliz, como si entre tanta gente hubiera encontrado justo el lugar donde quiero quedarme.</p><p>Gracias por existir sin disfraces ni imitaciones… gracias por ser tan real, tan inolvidable y tan auténtica.</p></div></div>
+      <div class="footer"><span>A · Auténtica</span><span class="more">desliza ↓</span><span>Hoja 3 de 10</span></div></div></div>
+<div class="page pg4 soon" style="z-index:1"><div class="face front">
+      <div class="inner"><div class="content soon-c">
+        <div class="big">Continuará…</div>
+        <div>La siguiente hoja llega mañana.<br>Guárdame un espacio en tu día.</div>
+        <div class="next">U</div>
+      </div></div></div></div>
+</div>
+
+<div class="controls">
+<div class="nav nav0"><span class="arrow off">&#10094;</span><div class="counter">Portada</div><label for="p1" class="arrow">&#10095;</label></div>
+<div class="nav nav1"><label for="p0" class="arrow">&#10094;</label><div class="counter">1 / 10</div><label for="p2" class="arrow">&#10095;</label></div>
+<div class="nav nav2"><label for="p1" class="arrow">&#10094;</label><div class="counter">2 / 10</div><label for="p3" class="arrow">&#10095;</label></div>
+<div class="nav nav3"><label for="p2" class="arrow">&#10094;</label><div class="counter">3 / 10</div><label for="p4" class="arrow">&#10095;</label></div>
+<div class="nav nav4"><label for="p3" class="arrow">&#10094;</label><div class="counter">Mañana</div><span class="arrow off">&#10095;</span></div>
+</div>
+
+<script>
+// Opcional: si el navegador ejecuta JavaScript, también se puede deslizar con el dedo y usar el teclado.
+(function(){
+  var r = document.querySelectorAll('.st');
+  function ir(d){
+    for (var i=0;i<r.length;i++) if (r[i].checked){ var j=i+d; if (j>=0&&j<r.length) r[j].checked=true; return; }
+  }
+  var x0=null,y0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) ir(dx<0?1:-1); x0=null;
+  },{passive:true});
+  function ajustar(){
+    var cs=document.querySelectorAll('.page:not(.cover):not(.soon) .content');
+    for(var i=0;i<cs.length;i++){var c=cs[i];c.style.fontSize='';var f=parseFloat(getComputedStyle(c).fontSize);
+      while(c.scrollHeight>c.clientHeight+1&&f>13.5){f-=.5;c.style.fontSize=f+'px';}}
+  }
+  ajustar(); window.addEventListener('resize',ajustar);
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')ir(1); if(e.key==='ArrowLeft')ir(-1); });
+})();
+</script>
+</body>
+</html>
