@@ -37,6 +37,16 @@ HOJAS = [
             "Gracias por existir sin disfraces ni imitaciones… gracias por ser tan real, tan inolvidable y tan auténtica.",
         ],
     },
+    {
+        "letra": "U",
+        "palabra": "Unión",
+        "imagen": "img/union.jpg",
+        "alt": "Nuestras manos entrelazadas, con el anillo",
+        "parrafos": [
+            "Más que una joya, ese anillo lleva el valor de mi palabra y es mi manera de recordarte siempre lo inmensamente importante que eres para mí.",
+            "Es mi promesa sincera de estar siempre ahí para ti, en las buenas y en las difíciles; de cuidarte con ternura, mimarte en los pequeños detalles y hacerte sentir profundamente amada cada día. Porque elegir nuestra unión fue elegir caminar contigo y asegurarme de que nunca te falte un lugar seguro donde ser feliz.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
@@ -65,7 +75,7 @@ def portada():
 
 
 def hoja(h, n):
-    chars = sum(len(p) for p in h["parrafos"]) + (120 if h.get("letra") else 60)
+    chars = sum(len(p) for p in h["parrafos"]) + (120 if h.get("letra") else 60) + (450 if h.get("imagen") else 0)
     k = max(0.93, min(1.05, math.sqrt(900 / chars)))  # escala de letra para que quepa sin scroll
     if h.get("letra"):
         dia = sum(1 for x in HOJAS[:n] if x.get("letra"))
@@ -80,7 +90,11 @@ def hoja(h, n):
     else:
         head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
         pie = "Para ti"
-    body = "".join(
+    foto = (
+        f'<figure class="photo"><img src="{e(h["imagen"])}" alt="{e(h.get("alt", ""))}" loading="lazy"></figure>'
+        if h.get("imagen") else ""
+    )
+    body = foto + "".join(
         f"<h3>{e(p[3:])}</h3>" if p.startswith("## ") else f"<p>{e(p)}</p>"
         for p in h["parrafos"]
     )
