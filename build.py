@@ -20,6 +20,9 @@ HOJAS = [
     {
         "letra": "L",
         "palabra": "Luz",
+        "imagen": "img/luz.jpg",
+        "alt": "Laura sonriendo con los ojos cerrados entre los árboles",
+        "foco": "50% 50%",
         "parrafos": [
             "La palabra de hoy es Luz (estaba muy difícil con la L, sorry jaja).",
             "## ¿Por qué luz?",
