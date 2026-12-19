@@ -30,6 +30,9 @@ HOJAS = [
     {
         "letra": "A",
         "palabra": "Auténtica",
+        "imagen": "img/autentica.jpg",
+        "alt": "Laura sacando la lengua, con su coctel Felicidad",
+        "foco": "50% 30%",
         "parrafos": [
             "Auténtica. Pocas palabras podrían hacerle tanta justicia a quien eres, porque en un mundo que suele repetirse, llenarse de apariencias y parecerse demasiado, tú tienes la virtud de ser completamente irrepetible. Eres una mujer extraordinariamente hermosa, de esas que roban el aliento con solo llegar; pero lo que de verdad cautiva es todo lo que guardas detrás de esa belleza: tu manera genuina de pensar, de sentir y de habitar la vida siendo siempre fiel a ti misma.",
             "Me fascina escucharte porque contigo ninguna conversación es vacía ni pasajera. Siempre tienes algo interesante por decir, una idea distinta, un comentario inesperado o una forma tan propia de mirar las cosas que me atrapa y me deja queriendo oírte un rato más. Y al mismo tiempo, tienes esa magia tan tuya de sacarme una sonrisa o hacerme reír a carcajadas sin importar qué tan difícil, pesado o extraño esté siendo el momento; basta un instante contigo para que todo vuelva a sentirse ligero.",
@@ -91,7 +94,7 @@ def hoja(h, n):
         head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
         pie = "Para ti"
     foto = (
-        f'<figure class="photo"><img src="{e(h["imagen"])}" alt="{e(h.get("alt", ""))}" loading="lazy"></figure>'
+        f'<figure class="photo"><img src="{e(h["imagen"])}" alt="{e(h.get("alt", ""))}" loading="lazy" style="object-position:{e(h.get("foco", "50% 58%"))}"></figure>'
         if h.get("imagen") else ""
     )
     body = foto + "".join(
