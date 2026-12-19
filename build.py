@@ -53,6 +53,16 @@ HOJAS = [
             "Es mi promesa sincera de estar siempre ahí para ti, en las buenas y en las difíciles; de cuidarte con ternura, mimarte en los pequeños detalles y hacerte sentir profundamente amada cada día. Porque elegir nuestra unión fue elegir caminar contigo y asegurarme de que nunca te falte un lugar seguro donde ser feliz.",
         ],
     },
+    {
+        "letra": "R",
+        "palabra": "Relaxing time",
+        "imagen": "img/relaxing.jpg",
+        "alt": "Laura y yo sonriendo en el spa",
+        "foco": "50% 50%",
+        "parrafos": [
+            "Relaxing time. En medio de la rutina, de las carreras del día y de todo lo que a veces nos exige la vida, tú eres ese respiro que lo calma todo. Eres mi descanso favorito, esa mujer tan hermosa, dulce y especial capaz de bajarle el volumen al ruido de mi mente con un solo abrazo y recordarme lo bonito que se siente simplemente estar en paz.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
@@ -82,6 +92,7 @@ def portada():
 
 def hoja(h, n):
     chars = sum(len(p) for p in h["parrafos"]) + (120 if h.get("letra") else 60) + (450 if h.get("imagen") else 0)
+    largo = sum(len(p) for p in h["parrafos"]) + (350 if h.get("imagen") else 0) > 900
     k = max(0.93, min(1.05, math.sqrt(900 / chars)))  # escala de letra para que quepa sin scroll
     if h.get("letra"):
         dia = sum(1 for x in HOJAS[:n] if x.get("letra"))
@@ -106,7 +117,7 @@ def hoja(h, n):
     )
     return f"""
       <div class="inner"><div class="content" style="--k:{k:.3f}">{head}{body}</div></div>
-      <div class="footer"><span>{pie}</span>{'<span class="more">desliza ↓</span>' if chars > 850 else ''}<span>Hoja {n} de {TOTAL_HOJAS}</span></div>""", pie
+      <div class="footer"><span>{pie}</span>{'<span class="more">desliza ↓</span>' if largo else ''}<span>Hoja {n} de {TOTAL_HOJAS}</span></div>""", pie
 
 
 def proxima():
