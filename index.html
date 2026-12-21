@@ -62,7 +62,14 @@
 #p6:checked ~ .book .pg2,
 #p6:checked ~ .book .pg3,
 #p6:checked ~ .book .pg4,
-#p6:checked ~ .book .pg5{
+#p6:checked ~ .book .pg5,
+#p7:checked ~ .book .pg0,
+#p7:checked ~ .book .pg1,
+#p7:checked ~ .book .pg2,
+#p7:checked ~ .book .pg3,
+#p7:checked ~ .book .pg4,
+#p7:checked ~ .book .pg5,
+#p7:checked ~ .book .pg6{
     transform:rotateY(-180deg);opacity:0;pointer-events:none;
     transition:transform .9s cubic-bezier(.645,.045,.355,1),opacity .3s ease .4s;
   }
@@ -150,7 +157,8 @@
 #p3:checked ~ .controls .nav3,
 #p4:checked ~ .controls .nav4,
 #p5:checked ~ .controls .nav5,
-#p6:checked ~ .controls .nav6{display:flex}
+#p6:checked ~ .controls .nav6,
+#p7:checked ~ .controls .nav7{display:flex}
   .arrow{
     width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);
     color:#eee;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -168,20 +176,21 @@
 <input type="radio" name="pg" id="p4" class="st">
 <input type="radio" name="pg" id="p5" class="st">
 <input type="radio" name="pg" id="p6" class="st">
+<input type="radio" name="pg" id="p7" class="st">
 
 <div class="book">
-<div class="page pg0 cover" style="z-index:7"><div class="face front">
+<div class="page pg0 cover" style="z-index:8"><div class="face front">
       <div class="frame">
         <small>Un regalo en 9 días</small>
         <h1>Para Laura</h1>
         <div class="sub">una carta, una hoja a la vez</div>
-        <div class="letters"><span class="on">L</span><span class="on">A</span><span class="on">U</span><span class="on">R</span><span class="">A</span><span class="gap"></span><span class="">R</span><span class="">U</span><span class="">I</span><span class="">Z</span></div>
+        <div class="letters"><span class="on">L</span><span class="on">A</span><span class="on">U</span><span class="on">R</span><span class="on">A</span><span class="gap"></span><span class="">R</span><span class="">U</span><span class="">I</span><span class="">Z</span></div>
       </div>
       <div class="hint">toca la portada o las flechas &rarr;</div><label for="p1" class="tap"></label></div></div>
-<div class="page pg1 " style="z-index:6"><div class="face front">
+<div class="page pg1 " style="z-index:7"><div class="face front">
       <div class="inner"><div class="content" style="--k:1.050"><h2>Hoy comenzamos tu regalo de cumpleaños</h2><div class="ornament">✦ ✦ ✦</div><p>Estuve pensando mucho tiempo qué te podría dar y llegué a una conclusión: te quería dar algo que no se pudiera comprar, y que fuera en varias fases, para ir compensando todos esos cumpleaños en los que no estuve para decirte te amo, animarte y celebrar contigo tu existencia, que es demasiado importante para mí.</p><p>Laura Ruiz… 9 letras… 9 días faltan para tu cumple. 9 días donde te voy a recordar lo importante que eres para mí.</p><p>Cada día lleva una letra y una palabra que comienza por esa letra. Por ejemplo, hoy la L… mañana la A, y así… hasta llegar a tu cumpleaños.</p></div></div>
       <div class="footer"><span>Para ti</span><span>Hoja 1 de 10</span></div></div></div>
-<div class="page pg2 " style="z-index:5"><div class="face front">
+<div class="page pg2 " style="z-index:6"><div class="face front">
       <div class="inner"><div class="content" style="--k:0.930">
         <div class="letter-head">
           <div class="letter-day">Día 1 de 9</div>
@@ -190,7 +199,7 @@
         </div>
         <div class="ornament">✦ ✦ ✦</div><figure class="photo"><img src="img/luz.jpg" alt="Laura sonriendo con los ojos cerrados entre los árboles" loading="lazy" style="object-position:50% 50%"></figure><p>La palabra de hoy es Luz (estaba muy difícil con la L, sorry jaja).</p><h3>¿Por qué luz?</h3><p>Luz. Si tuviera que resumir en una sola palabra todo lo que eres y todo lo que provocas en mí, no dudaría un segundo en elegir esa. Porque hay personas que iluminan un instante, y luego estás tú, que llegaste para cambiar por completo la claridad de mi vida.</p><p>Tienes la sonrisa más hermosa que existe, una de esas que no solo se ven, sino que se sienten y lo transforman todo a su alrededor. No importa qué tan pesado haya sido el mundo afuera ni qué momento esté atravesando yo por dentro; basta tu sola presencia para que el ruido se calme y el alma me vuelva a sonreír. Tienes ese don inexplicable de tomar el día más gris, más oscuro o más difícil, y convertirlo en un lugar alegre, cálido y lleno de sentido con apenas mirarme o estar cerca.</p></div></div>
       <div class="footer"><span>L · Luz</span><span class="more">desliza ↓</span><span>Hoja 2 de 10</span></div></div></div>
-<div class="page pg3 " style="z-index:4"><div class="face front">
+<div class="page pg3 " style="z-index:5"><div class="face front">
       <div class="inner"><div class="content" style="--k:0.930">
         <div class="letter-head">
           <div class="letter-day">Día 2 de 9</div>
@@ -199,7 +208,7 @@
         </div>
         <div class="ornament">✦ ✦ ✦</div><figure class="photo"><img src="img/autentica.jpg" alt="Laura sacando la lengua, con su coctel Felicidad" loading="lazy" style="object-position:50% 30%"></figure><p>Auténtica. Pocas palabras podrían hacerle tanta justicia a quien eres, porque en un mundo que suele repetirse, llenarse de apariencias y parecerse demasiado, tú tienes la virtud de ser completamente irrepetible. Eres una mujer extraordinariamente hermosa, de esas que roban el aliento con solo llegar; pero lo que de verdad cautiva es todo lo que guardas detrás de esa belleza: tu manera genuina de pensar, de sentir y de habitar la vida siendo siempre fiel a ti misma.</p><p>Me fascina escucharte porque contigo ninguna conversación es vacía ni pasajera. Siempre tienes algo interesante por decir, una idea distinta, un comentario inesperado o una forma tan propia de mirar las cosas que me atrapa y me deja queriendo oírte un rato más. Y al mismo tiempo, tienes esa magia tan tuya de sacarme una sonrisa o hacerme reír a carcajadas sin importar qué tan difícil, pesado o extraño esté siendo el momento; basta un instante contigo para que todo vuelva a sentirse ligero.</p><p>No hay nadie como tú. De verdad, no existe nadie capaz de hacerme sentir tan bonito como lo haces tú con tus gestos, tu ternura, tus palabras y esa manera tan sincera de querer. A tu lado me siento cuidado, valorado y profundamente feliz, como si entre tanta gente hubiera encontrado justo el lugar donde quiero quedarme.</p><p>Gracias por existir sin disfraces ni imitaciones… gracias por ser tan real, tan inolvidable y tan auténtica.</p></div></div>
       <div class="footer"><span>A · Auténtica</span><span class="more">desliza ↓</span><span>Hoja 3 de 10</span></div></div></div>
-<div class="page pg4 " style="z-index:3"><div class="face front">
+<div class="page pg4 " style="z-index:4"><div class="face front">
       <div class="inner"><div class="content" style="--k:0.938">
         <div class="letter-head">
           <div class="letter-day">Día 3 de 9</div>
@@ -208,7 +217,7 @@
         </div>
         <div class="ornament">✦ ✦ ✦</div><figure class="photo"><img src="img/union.jpg" alt="Nuestras manos entrelazadas, con el anillo" loading="lazy" style="object-position:50% 58%"></figure><p>Más que una joya, ese anillo lleva el valor de mi palabra y es mi manera de recordarte siempre lo inmensamente importante que eres para mí.</p><p>Es mi promesa sincera de estar siempre ahí para ti, en las buenas y en las difíciles; de cuidarte con ternura, mimarte en los pequeños detalles y hacerte sentir profundamente amada cada día. Porque elegir nuestra unión fue elegir caminar contigo y asegurarme de que nunca te falte un lugar seguro donde ser feliz.</p></div></div>
       <div class="footer"><span>U · Unión</span><span>Hoja 4 de 10</span></div></div></div>
-<div class="page pg5 " style="z-index:2"><div class="face front">
+<div class="page pg5 " style="z-index:3"><div class="face front">
       <div class="inner"><div class="content" style="--k:0.993">
         <div class="letter-head">
           <div class="letter-day">Día 4 de 9</div>
@@ -217,11 +226,20 @@
         </div>
         <div class="ornament">✦ ✦ ✦</div><figure class="photo"><img src="img/relaxing.jpg" alt="Laura y yo sonriendo en el spa" loading="lazy" style="object-position:50% 50%"></figure><p>Relaxing time. En medio de la rutina, de las carreras del día y de todo lo que a veces nos exige la vida, tú eres ese respiro que lo calma todo. Eres mi descanso favorito, esa mujer tan hermosa, dulce y especial capaz de bajarle el volumen al ruido de mi mente con un solo abrazo y recordarme lo bonito que se siente simplemente estar en paz.</p></div></div>
       <div class="footer"><span>R · Relaxing time</span><span>Hoja 5 de 10</span></div></div></div>
-<div class="page pg6 soon" style="z-index:1"><div class="face front">
+<div class="page pg6 " style="z-index:2"><div class="face front">
+      <div class="inner"><div class="content" style="--k:0.970">
+        <div class="letter-head">
+          <div class="letter-day">Día 5 de 9</div>
+          <div class="letter-badge">A</div>
+          <div class="letter-word">Adrenalina</div>
+        </div>
+        <div class="ornament">✦ ✦ ✦</div><figure class="photo"><img src="img/adrenalina.jpg" alt="Laura y yo con nuestros amigos" loading="lazy" style="object-position:50% 50%"></figure><p>Adrenalina. Porque así como contigo encuentro la paz más bonita, también descubro la emoción más viva de existir. Quiero que nunca se nos olvide que en esta vida no todo es calma, deberes ni rutina. También es demasiado importante divertirnos, dejarnos llevar, reírnos a carcajadas y coleccionar historias que nos hagan latir el corazón más rápido y nos dejen la sonrisa puesta por días.</p></div></div>
+      <div class="footer"><span>A · Adrenalina</span><span>Hoja 6 de 10</span></div></div></div>
+<div class="page pg7 soon" style="z-index:1"><div class="face front">
       <div class="inner"><div class="content soon-c">
         <div class="big">Continuará…</div>
         <div>La siguiente hoja llega mañana.<br>Guárdame un espacio en tu día.</div>
-        <div class="next">A</div>
+        <div class="next">R</div>
       </div></div></div></div>
 </div>
 
@@ -232,7 +250,8 @@
 <div class="nav nav3"><label for="p2" class="arrow">&#10094;</label><div class="counter">3 / 10</div><label for="p4" class="arrow">&#10095;</label></div>
 <div class="nav nav4"><label for="p3" class="arrow">&#10094;</label><div class="counter">4 / 10</div><label for="p5" class="arrow">&#10095;</label></div>
 <div class="nav nav5"><label for="p4" class="arrow">&#10094;</label><div class="counter">5 / 10</div><label for="p6" class="arrow">&#10095;</label></div>
-<div class="nav nav6"><label for="p5" class="arrow">&#10094;</label><div class="counter">Mañana</div><span class="arrow off">&#10095;</span></div>
+<div class="nav nav6"><label for="p5" class="arrow">&#10094;</label><div class="counter">6 / 10</div><label for="p7" class="arrow">&#10095;</label></div>
+<div class="nav nav7"><label for="p6" class="arrow">&#10094;</label><div class="counter">Mañana</div><span class="arrow off">&#10095;</span></div>
 </div>
 
 <script>

@@ -63,6 +63,16 @@ HOJAS = [
             "Relaxing time. En medio de la rutina, de las carreras del día y de todo lo que a veces nos exige la vida, tú eres ese respiro que lo calma todo. Eres mi descanso favorito, esa mujer tan hermosa, dulce y especial capaz de bajarle el volumen al ruido de mi mente con un solo abrazo y recordarme lo bonito que se siente simplemente estar en paz.",
         ],
     },
+    {
+        "letra": "A",
+        "palabra": "Adrenalina",
+        "imagen": "img/adrenalina.jpg",
+        "alt": "Laura y yo con nuestros amigos",
+        "foco": "50% 50%",
+        "parrafos": [
+            "Adrenalina. Porque así como contigo encuentro la paz más bonita, también descubro la emoción más viva de existir. Quiero que nunca se nos olvide que en esta vida no todo es calma, deberes ni rutina. También es demasiado importante divertirnos, dejarnos llevar, reírnos a carcajadas y coleccionar historias que nos hagan latir el corazón más rápido y nos dejen la sonrisa puesta por días.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
