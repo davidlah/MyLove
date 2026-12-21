@@ -73,6 +73,17 @@ HOJAS = [
             "Adrenalina. Porque así como contigo encuentro la paz más bonita, también descubro la emoción más viva de existir. Quiero que nunca se nos olvide que en esta vida no todo es calma, deberes ni rutina. También es demasiado importante divertirnos, dejarnos llevar, reírnos a carcajadas y coleccionar historias que nos hagan latir el corazón más rápido y nos dejen la sonrisa puesta por días.",
         ],
     },
+    {
+        "letra": "R",
+        "palabra": "Road Trip",
+        "imagen": "img/roadtrip.jpg",
+        "alt": "Atardecer en la carretera, camino a casa",
+        "aspecto": "4 / 3",
+        "parrafos": [
+            "La verdad es que contigo descubrí que el verdadero viaje nunca depende del mapa ni de la distancia. Mi plan favorito en el mundo no es una ciudad, ni una playa, ni un lugar lejano: mi plan favorito en el mundo siempre está en donde estés tú. No importa si salimos hacia lo desconocido o si simplemente nos sentamos sin rumbo fijo; basta tu presencia para que cualquier esquina se vuelva especial y cualquier camino tenga sentido.",
+            "Sueño con seguir sumando kilómetros a tu historia, descubrir paisajes nuevos, perdernos sin mirar el reloj y llenar la vida de anécdotas que algún día recordaremos riéndonos. Porque lo que más quiero es conocer el mundo entero contigo de mi mano, compartiendo cada horizonte y teniendo la certeza de que, vaya a donde vaya, no hay mejor aventura ni mejor destino que estar a tu lado.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
@@ -118,7 +129,7 @@ def hoja(h, n):
         head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
         pie = "Para ti"
     foto = (
-        f'<figure class="photo"><img src="{e(h["imagen"])}" alt="{e(h.get("alt", ""))}" loading="lazy" style="object-position:{e(h.get("foco", "50% 58%"))}"></figure>'
+        f'<figure class="photo"><img src="{e(h["imagen"])}" alt="{e(h.get("alt", ""))}" loading="lazy" style="object-position:{e(h.get("foco", "50% 58%"))};aspect-ratio:{e(h.get("aspecto", "1 / 1"))}"></figure>'
         if h.get("imagen") else ""
     )
     body = foto + "".join(
