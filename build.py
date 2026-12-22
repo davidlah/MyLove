@@ -84,6 +84,17 @@ HOJAS = [
             "Sueño con seguir sumando kilómetros a tu historia, descubrir paisajes nuevos, perdernos sin mirar el reloj y llenar la vida de anécdotas que algún día recordaremos riéndonos. Porque lo que más quiero es conocer el mundo entero contigo de mi mano, compartiendo cada horizonte y teniendo la certeza de que, vaya a donde vaya, no hay mejor aventura ni mejor destino que estar a tu lado.",
         ],
     },
+    {
+        "letra": "U",
+        "palabra": "Un lugar seguro",
+        "imagen": "img/lugar-seguro.jpg",
+        "alt": "Luces cálidas y una noche de juegos",
+        "foco": "50% 50%",
+        "parrafos": [
+            "Un lugar seguro. Porque a tu lado comprendí que un hogar no está hecho de paredes ni de direcciones en un mapa, sino de la persona que te da paz en medio de cualquier tormenta. No importa el lugar en el que estemos ni qué tan lejos o cambiante sea el camino; tú siempre serás mi lugar seguro, ese rincón del mundo al que mi alma regresa para respirar tranquila, bajar la guardia y sentirse completamente en calma. Y así como tú eres ese refugio para mí, lo que más anhelo es ser siempre el tuyo: el abrazo que te sostenga cuando te sientas cansada y la certeza de que jamás tendrás que enfrentarlo todo sola.",
+            "Mi mayor deseo es amarte con el alma entera, cuidarte en cada detalle, mimarte sin medida y protegerte durante toda mi vida. Quiero ser ese abrigo constante en los días grises, la mano firme que no te suelta cuando algo se pone difícil y el cariño sincero que nunca te hace dudar de lo valiosa que eres.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
