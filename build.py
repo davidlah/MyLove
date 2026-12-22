@@ -95,6 +95,17 @@ HOJAS = [
             "Mi mayor deseo es amarte con el alma entera, cuidarte en cada detalle, mimarte sin medida y protegerte durante toda mi vida. Quiero ser ese abrigo constante en los días grises, la mano firme que no te suelta cuando algo se pone difícil y el cariño sincero que nunca te hace dudar de lo valiosa que eres.",
         ],
     },
+    {
+        "letra": "I",
+        "palabra": "Inspiradora",
+        "imagen": "img/inspiradora.jpg",
+        "alt": "Laura y yo sonriendo en una selfie",
+        "foco": "50% 50%",
+        "parrafos": [
+            "Inspiradora. Porque desde que llegaste a mi vida te convertiste en mi musa, en esa fuerza tranquila pero imparable que despierta mis ganas de ir siempre más allá. No necesitas dar discursos ni hacer grandes esfuerzos para motivarme; me basta mirarte, escuchar cómo sueñas y sentir tu forma tan genuina de querer para que algo dentro de mí se encienda y me empuje a dar lo mejor.",
+            "Eres mi motivo para salir adelante incluso en los días en que el cansancio pesa o el camino se pone cuesta arriba, porque contigo entendí que cualquier reto se vuelve más grande cuando uno tiene un propósito claro y alguien tan valiosa al lado. Me inspiras a ser mejor persona, a crecer, a no conformarme y a pulir cada parte de mí; no por obligación, sino porque tú mereces siempre mi mejor versión. Eres mi musa para ir tras mis metas, para levantarme cuando dudo, para cuidar lo que somos… eres, en definitiva, mi impulso para todo.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
