@@ -114,7 +114,7 @@ HOJAS = [
         "foco": "50% 50%",
         "aspecto": "2 / 1",
         "parrafos": [
-            "Mensaje en proceso de creación…",
+            "Hay tantas cosas bonitas que te quiero decir… Creando mensaje lindo…",
         ],
     },
 ]
