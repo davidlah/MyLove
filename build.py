@@ -106,6 +106,17 @@ HOJAS = [
             "Eres mi motivo para salir adelante incluso en los días en que el cansancio pesa o el camino se pone cuesta arriba, porque contigo entendí que cualquier reto se vuelve más grande cuando uno tiene un propósito claro y alguien tan valiosa al lado. Me inspiras a ser mejor persona, a crecer, a no conformarme y a pulir cada parte de mí; no por obligación, sino porque tú mereces siempre mi mejor versión. Eres mi musa para ir tras mis metas, para levantarme cuando dudo, para cuidar lo que somos… eres, en definitiva, mi impulso para todo.",
         ],
     },
+    {
+        "letra": "Z",
+        "palabra": "Omar Courtz",
+        "imagen": "img/omar-courtz.jpg",
+        "alt": "Entradas para Omar Courtz en Medellín, 2027",
+        "foco": "50% 50%",
+        "aspecto": "2 / 1",
+        "parrafos": [
+            "Mensaje en proceso de creación…",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
