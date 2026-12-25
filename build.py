@@ -114,7 +114,10 @@ HOJAS = [
         "foco": "50% 50%",
         "aspecto": "2 / 1",
         "parrafos": [
-            "Hay tantas cosas bonitas que te quiero decir… Creando mensaje lindo…",
+            "Ya es la última letra, pero no el último mensaje lindo. Esta me costó un montón porque quería algo con peso de verdad: una palabra o una actividad que nos uniera más o que tuviera un significado especial para compartir contigo.",
+            "Aunque si lo pienso bien, sí lo tiene. Hoy no habrá palabra ni actividad; hoy es solo la Z de Omar Courtz, jajaja. Pero igual le encontré su sentido: esta Z es la excusa perfecta para recordarte que no importa el día, la fecha ni el lugar, siempre te voy a querer hacer sentir especial y amada. Solo porque eres la mujer que amo y a la que quiero dedicarle el resto de mis días.",
+            "A la que quiero ver al despertar y también al acostarme. A la que quiero ver sonreír, llorar por un video de TikTok, llenarse de energía con una canción y hasta enojarse cuando suelto un comentario fuera de lugar.",
+            "Te amo con todo lo que soy y amo todo lo que eres.",
         ],
     },
 ]
