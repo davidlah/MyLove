@@ -143,6 +143,8 @@ reveladas = sum(1 for h in HOJAS if h.get("letra"))
 
 
 def portada():
+    acc = [k for k, h in enumerate(HOJAS, 1) if h.get("acceso")]
+    nuevo = (f'<label class="cover-new" for="p{acc[-1]}"><b>¡NUEVO!</b>Feliz no cumpleaños &rarr;</label>' if acc else "")
     i, spans = 0, []
     for c in NOMBRE:
         if c == " ":
@@ -156,6 +158,7 @@ def portada():
         <h1>Para Laura</h1>
         <div class="sub">una carta, una hoja a la vez</div>
         <div class="letters">{''.join(spans)}</div>
+        {nuevo}
       </div>
       <div class="hint">toca la portada o las flechas &rarr;</div>"""
 
@@ -174,6 +177,9 @@ def hoja(h, n):
         </div>
         <div class="ornament">✦ ✦ ✦</div>"""
         pie = f"{e(h['letra'])} · {e(h['palabra'])}"
+    elif h.get("acceso"):
+        head = f'<div class="tagbox"><span class="tag">✦ Carta nueva ✦</span></div><h2 class="shine">{e(h["titulo"])}</h2><div class="ornament">♥ ✦ ♥ ✦ ♥</div>'
+        pie = h.get("pie", "Para ti")
     else:
         head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
         pie = h.get("pie", "Para ti")
@@ -185,8 +191,15 @@ def hoja(h, n):
         f"<h3>{e(p[3:])}</h3>" if p.startswith("## ") else f"<p>{e(p)}</p>"
         for p in h["parrafos"]
     )
+    fx = ""
+    if h.get("acceso"):
+        icons = ["❤", "✦", "💗", "✨", "🎉", "💖", "❤", "✦", "🎈", "💗", "✨", "💖"]
+        fx = '<div class="fx">' + "".join(
+            f'<i style="left:{(7 + 8 * j) % 94}%;font-size:{14 + (j * 5) % 14}px;animation-duration:{7 + (j * 3) % 6}s;animation-delay:{-(j * 1.7) % 9:.1f}s">{ic}</i>'
+            for j, ic in enumerate(icons)
+        ) + "</div>"
     return f"""
-      <div class="inner"><div class="content" style="--k:{k:.3f}">{head}{body}</div></div>
+      {fx}<div class="inner"><div class="content" style="--k:{k:.3f}">{head}{body}</div></div>
       <div class="footer"><span>{pie}</span>{'<span class="more">desliza ↓</span>' if largo else ''}<span>Hoja {n} de {TOTAL_HOJAS}</span></div>""", pie
 
 
@@ -203,7 +216,7 @@ def proxima():
 paginas = [("cover", portada(), "Portada")]
 for i, h in enumerate(HOJAS, 1):
     contenido, _ = hoja(h, i)
-    paginas.append(("", contenido, f"{i} / {TOTAL_HOJAS}"))
+    paginas.append(("nuevo" if h.get("acceso") else "", contenido, f"{i} / {TOTAL_HOJAS}"))
 if len(HOJAS) < TOTAL_HOJAS:
     paginas.append(("soon", proxima(), "Mañana"))
 

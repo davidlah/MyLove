@@ -213,36 +213,6 @@
   .counter{min-width:120px;text-align:center;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
 
   /* ---------- Cumpleaños: bienvenida + sorpresa de hoy (GIFTCSS) ---------- */
-  .splash{
-    position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-    background:radial-gradient(ellipse at 50% 35%,#4a4a50 0%,#1c1c1f 75%);color:#f4f4f6;
-  }
-  @keyframes splashOut{to{opacity:0;visibility:hidden}}
-  #bye:checked ~ .splash{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-  .splash .w{font-family:var(--script);line-height:1.05;text-shadow:0 0 22px rgba(255,255,255,.35)}
-  .splash .w1{font-size:clamp(46px,16vw,76px)}
-  .splash .w2{font-size:clamp(40px,13.5vw,66px)}
-  .splash .w3{font-size:clamp(30px,10vw,44px);margin-top:.35em;color:#d6d6da;letter-spacing:.04em}
-  .splash .l{display:inline-block;opacity:0;transform:translateY(16px) scale(.85);filter:blur(4px);animation:letterIn .8s ease forwards;animation-delay:calc(var(--i) * .1s + .4s)}
-  .splash .l:empty{width:.3em}
-  @keyframes letterIn{to{opacity:1;transform:none;filter:none}}
-  .splash .go{
-    position:relative;z-index:3;margin-top:2.2em;padding:.8em 2.2em;border-radius:999px;cursor:pointer;
-    font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#2a2a2d;
-    background:linear-gradient(160deg,#fafaf8,#d7d6d2);box-shadow:0 6px 20px rgba(0,0,0,.45);
-    opacity:0;animation:fadeIn 1s ease 3.2s forwards,pulse 2.4s ease-in-out 4.2s infinite;
-  }
-  .splash .go:active{transform:scale(.97)}
-  .splash .w{position:relative;z-index:2}
-  .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-  .cf{position:absolute;top:-8vh;will-change:transform;animation:cfFall linear infinite}
-  .cf>*{display:block;animation:cfSpin ease-in-out infinite alternate}
-  @keyframes cfFall{to{transform:translate3d(var(--dx),112vh,0)}}
-  @keyframes cfSpin{from{transform:rotate(var(--r0)) rotateY(0)}to{transform:rotate(var(--r1)) rotateY(180deg)}}
-  @keyframes fadeIn{to{opacity:1}}
-  .splash .sp{position:absolute;color:#fff;opacity:0;font-style:normal;font-size:18px;animation:twinkle 3s ease-in-out infinite}
-  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.8;transform:scale(1.2)}}
-
   .gift-btn{
     position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;
     width:64px;height:64px;border-radius:50%;cursor:pointer;
@@ -266,6 +236,52 @@
   }
   .letter-btn b{font-size:20px;line-height:1;font-weight:400}
   .letter-btn i{font-style:normal;font-size:8px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;text-align:center;margin-top:2px;color:#cfcfd3}
+
+
+  /* ---------- Carta nueva: Feliz no cumpleaños ---------- */
+  .letter-btn{
+    background:linear-gradient(160deg,#f6b3c2,#c9677f)!important;color:#fff!important;
+    box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.5) inset!important;
+    animation:pulsePink 1.8s ease-in-out infinite!important;
+  }
+  .letter-btn i{color:#fff!important;font-weight:700}
+  .letter-btn::after{
+    content:"¡Nuevo!";position:absolute;top:-9px;right:-12px;padding:2px 7px;border-radius:999px;
+    background:#ffd36b;color:#4a3300;font-size:9px;font-weight:700;letter-spacing:.04em;
+    box-shadow:0 2px 6px rgba(0,0,0,.4);animation:wiggle 1.6s ease-in-out infinite;
+  }
+  @keyframes pulsePink{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 0 rgba(246,179,194,.75)}50%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 14px rgba(246,179,194,0)}}
+  @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+
+  .cover-new{
+    position:relative;z-index:6;margin-top:26px;padding:10px 18px;border-radius:999px;cursor:pointer;
+    background:linear-gradient(160deg,#f6b3c2,#c9677f);color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
+    box-shadow:0 4px 16px rgba(0,0,0,.4);animation:pulsePink 1.8s ease-in-out infinite;
+  }
+  .cover-new b{font-weight:700;background:#ffd36b;color:#4a3300;border-radius:999px;padding:1px 7px;margin-right:6px;font-size:11px}
+
+  .nuevo .front{
+    background:
+      radial-gradient(circle at 15% 10%,rgba(255,255,255,.85),transparent 50%),
+      radial-gradient(circle at 90% 95%,rgba(246,179,194,.35),transparent 55%),
+      radial-gradient(circle at 10% 90%,rgba(255,211,107,.25),transparent 50%),
+      linear-gradient(90deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.03) 4%,transparent 9%),
+      #fbf4f1;
+    box-shadow:inset 0 0 0 2px rgba(201,103,127,.35);
+  }
+  .nuevo .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .nuevo .fx i{position:absolute;bottom:-24px;font-style:normal;opacity:0;animation:floatUp linear infinite}
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.5}85%{opacity:.4}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  .nuevo .tag{display:inline-block;margin:0 auto .5em;padding:.25em .9em;border-radius:999px;background:linear-gradient(160deg,#f6b3c2,#c9677f);color:#fff;font-size:.72em;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .nuevo .tagbox{text-align:center}
+  .nuevo h2.shine{
+    font-family:var(--script);font-weight:400;font-size:2.5em;line-height:1.05;margin-bottom:.25em;
+    background:linear-gradient(90deg,#8a6a2f,#e8c872,#c9677f,#e8c872,#8a6a2f);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    animation:shimmer 4s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:-250% 0}}
+  .nuevo .ornament{color:#c9677f}
 
   .gift-panel{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
   #gift:checked ~ .gift-panel{opacity:1;visibility:visible;transition:opacity .35s ease}
@@ -310,17 +326,7 @@
 <input type="radio" name="pg" id="p9" class="st">
 <input type="radio" name="pg" id="p10" class="st">
 <input type="radio" name="pg" id="p11" class="st">
-<input type="checkbox" id="bye" class="st">
 <input type="checkbox" id="gift" class="st">
-
-<div class="splash" aria-label="Feliz cumpleaños mi amor">
-<i class="sp" style="left:12%;top:14%;animation-delay:0.2s">✦</i><i class="sp" style="left:82%;top:10%;animation-delay:1.1s">✦</i><i class="sp" style="left:90%;top:38%;animation-delay:0.6s">✦</i><i class="sp" style="left:8%;top:60%;animation-delay:1.6s">✦</i><i class="sp" style="left:78%;top:72%;animation-delay:0.3s">✦</i><i class="sp" style="left:20%;top:86%;animation-delay:1.3s">✦</i><i class="sp" style="left:60%;top:92%;animation-delay:0.9s">✦</i><i class="sp" style="left:48%;top:6%;animation-delay:1.8s">✦</i>
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <div class="w w1"><span class="l" style="--i:0">F</span><span class="l" style="--i:1">e</span><span class="l" style="--i:2">l</span><span class="l" style="--i:3">i</span><span class="l" style="--i:4">z</span></div>
-  <div class="w w2"><span class="l" style="--i:6">c</span><span class="l" style="--i:7">u</span><span class="l" style="--i:8">m</span><span class="l" style="--i:9">p</span><span class="l" style="--i:10">l</span><span class="l" style="--i:11">e</span><span class="l" style="--i:12">a</span><span class="l" style="--i:13">ñ</span><span class="l" style="--i:14">o</span><span class="l" style="--i:15">s</span></div>
-  <div class="w w3"><span class="l" style="--i:17">m</span><span class="l" style="--i:18">i</span><span class="l" style="--i:19"> </span><span class="l" style="--i:20">a</span><span class="l" style="--i:21">m</span><span class="l" style="--i:22">o</span><span class="l" style="--i:23">o</span><span class="l" style="--i:24">o</span><span class="l" style="--i:25">r</span><span class="l" style="--i:26">!</span></div>
-  <label class="go" for="bye">Continuar</label>
-</div>
 
 <label class="gift-btn" for="gift" aria-label="Feliz cumpleaños: abrir la sorpresa de hoy"><b>🎁</b><i>Feliz<br>cumpleaños</i></label>
 <label class="letter-btn" for="p11" aria-label="Ir a la carta nueva"><b>&#9993;</b><i>Feliz no<br>cumpleaños</i></label>
@@ -344,6 +350,7 @@
         <h1>Para Laura</h1>
         <div class="sub">una carta, una hoja a la vez</div>
         <div class="letters"><span class="on">L</span><span class="on">A</span><span class="on">U</span><span class="on">R</span><span class="on">A</span><span class="gap"></span><span class="on">R</span><span class="on">U</span><span class="on">I</span><span class="on">Z</span></div>
+        <label class="cover-new" for="p11"><b>¡NUEVO!</b>Feliz no cumpleaños &rarr;</label>
       </div>
       <div class="hint">toca la portada o las flechas &rarr;</div><label for="p1" class="tap"></label></div></div>
 <div class="page pg1 " style="z-index:11"><div class="face front">
@@ -430,8 +437,8 @@
         </div>
         <div class="ornament">✦ ✦ ✦</div><figure class="photo"><img src="img/omar-courtz.jpg" alt="Entradas para Omar Courtz en Medellín, 2027" loading="lazy" style="object-position:50% 50%;aspect-ratio:2 / 1"></figure><p>Ya es la última letra, pero no el último mensaje lindo. Esta me costó un montón porque quería algo con peso de verdad: una palabra o una actividad que nos uniera más o que tuviera un significado especial para compartir contigo.</p><p>Aunque si lo pienso bien, sí lo tiene. Hoy no habrá palabra ni actividad; hoy es solo la Z de Omar Courtz, jajaja. Pero igual le encontré su sentido: esta Z es la excusa perfecta para recordarte que no importa el día, la fecha ni el lugar, siempre te voy a querer hacer sentir especial y amada. Solo porque eres la mujer que amo y a la que quiero dedicarle el resto de mis días.</p><p>A la que quiero ver al despertar y también al acostarme. A la que quiero ver sonreír, llorar por un video de TikTok, llenarse de energía con una canción y hasta enojarse cuando suelto un comentario fuera de lugar.</p><p>Te amo con todo lo que soy y amo todo lo que eres.</p></div></div>
       <div class="footer"><span>Z · Omar Courtz</span><span class="more">desliza ↓</span><span>Hoja 10 de 11</span></div></div></div>
-<div class="page pg11 " style="z-index:1"><div class="face front">
-      <div class="inner"><div class="content" style="--k:0.930"><h2>Feliz no cumpleaños</h2><div class="ornament">✦ ✦ ✦</div><p>Ya no hay letras, ya no hay palabras del día, y tampoco estás cumpliendo años. Pasó la fecha, se apagaron las velas, y aun así quiero escribirte, porque contigo nunca hizo falta una ocasión.</p><p>Estas semanas te dije que eras mi Luz, mi mujer auténtica, mi unión, mi momento de relajarme, mi adrenalina, mi compañera de ruta, mi lugar seguro y mi inspiración. Y todo eso sigue siendo cierto hoy, y lo será mañana. Las letras se acabaron, pero lo que significaban no.</p><p>Tú sigues siendo mi centro de atención, igual que ayer y que hace un mes. No por un día especial, sino porque eres la mujer que amo. Quiero hacerte feliz los 365 días del año: los días fáciles, los pesados, los de risa. Y también los días en que simplemente estés cansada y necesites que alguien te abrace sin preguntar nada.</p><p>Quiero compartir mi vida contigo, con todo lo que eso trae: lo grande, lo pequeño y lo cotidiano.</p><p>Así que esta carta no tiene letra ni palabra, ni un motivo. Solo dice lo que ya sabes: te elijo hoy, mañana y todos los días que vengan.</p><p>Te amo, Laura. Con todo lo que soy.</p></div></div>
+<div class="page pg11 nuevo" style="z-index:1"><div class="face front">
+      <div class="fx"><i style="left:7%;font-size:14px;animation-duration:7s;animation-delay:0.0s">❤</i><i style="left:15%;font-size:19px;animation-duration:10s;animation-delay:7.3s">✦</i><i style="left:23%;font-size:24px;animation-duration:7s;animation-delay:5.6s">💗</i><i style="left:31%;font-size:15px;animation-duration:10s;animation-delay:3.9s">✨</i><i style="left:39%;font-size:20px;animation-duration:7s;animation-delay:2.2s">🎉</i><i style="left:47%;font-size:25px;animation-duration:10s;animation-delay:0.5s">💖</i><i style="left:55%;font-size:16px;animation-duration:7s;animation-delay:7.8s">❤</i><i style="left:63%;font-size:21px;animation-duration:10s;animation-delay:6.1s">✦</i><i style="left:71%;font-size:26px;animation-duration:7s;animation-delay:4.4s">🎈</i><i style="left:79%;font-size:17px;animation-duration:10s;animation-delay:2.7s">💗</i><i style="left:87%;font-size:22px;animation-duration:7s;animation-delay:1.0s">✨</i><i style="left:1%;font-size:27px;animation-duration:10s;animation-delay:8.3s">💖</i></div><div class="inner"><div class="content" style="--k:0.930"><div class="tagbox"><span class="tag">✦ Carta nueva ✦</span></div><h2 class="shine">Feliz no cumpleaños</h2><div class="ornament">♥ ✦ ♥ ✦ ♥</div><p>Ya no hay letras, ya no hay palabras del día, y tampoco estás cumpliendo años. Pasó la fecha, se apagaron las velas, y aun así quiero escribirte, porque contigo nunca hizo falta una ocasión.</p><p>Estas semanas te dije que eras mi Luz, mi mujer auténtica, mi unión, mi momento de relajarme, mi adrenalina, mi compañera de ruta, mi lugar seguro y mi inspiración. Y todo eso sigue siendo cierto hoy, y lo será mañana. Las letras se acabaron, pero lo que significaban no.</p><p>Tú sigues siendo mi centro de atención, igual que ayer y que hace un mes. No por un día especial, sino porque eres la mujer que amo. Quiero hacerte feliz los 365 días del año: los días fáciles, los pesados, los de risa. Y también los días en que simplemente estés cansada y necesites que alguien te abrace sin preguntar nada.</p><p>Quiero compartir mi vida contigo, con todo lo que eso trae: lo grande, lo pequeño y lo cotidiano.</p><p>Así que esta carta no tiene letra ni palabra, ni un motivo. Solo dice lo que ya sabes: te elijo hoy, mañana y todos los días que vengan.</p><p>Te amo, Laura. Con todo lo que soy.</p></div></div>
       <div class="footer"><span>Sin letra</span><span class="more">desliza ↓</span><span>Hoja 11 de 11</span></div></div></div>
 </div>
 
@@ -483,37 +490,10 @@
     b.onclick=function(){var k=Math.round(car.scrollLeft/w())+d;if(k<0)k=n-1;if(k>=n)k=0;car.scrollTo({left:k*w(),behavior:'smooth'});};wrap.appendChild(b);}
   mk('prev','‹',-1);mk('next','›',1);
   car.addEventListener('scroll',act,{passive:true});act();
-  var p=document.querySelector('.gift-panel'), s=document.querySelector('.splash');
-  [p,s].forEach(function(el){['touchstart','touchend'].forEach(function(ev){el.addEventListener(ev,function(e){e.stopPropagation()},{passive:true});});});
+  var p=document.querySelector('.gift-panel');
+  [p].forEach(function(el){['touchstart','touchend'].forEach(function(ev){el.addEventListener(ev,function(e){e.stopPropagation()},{passive:true});});});
 })();
 
-// Confeti: gorritos, serpentinas y corazones que caen mientras se ve la bienvenida.
-(function(){
-  var box=document.getElementById('confetti'); if(!box)return;
-  var cols=['#f2b8c6','#f5d28a','#a9d6e5','#c8b6e2','#b7e0c2','#ffffff','#f4a6a6'];
-  function R(a,b){return a+Math.random()*(b-a)}
-  function pick(a){return a[Math.floor(Math.random()*a.length)]}
-  function hat(c){return '<svg width="30" height="34" viewBox="0 0 30 34"><path d="M15 4 L27 31 H3 Z" fill="'+c+'"/><path d="M9.5 19 L20.5 19 M6.5 26 L23.5 26" stroke="#fff" stroke-opacity=".7" stroke-width="2.2"/><circle cx="15" cy="4" r="3.2" fill="#fff"/></svg>'}
-  function heart(c){return '<svg width="24" height="22" viewBox="0 0 24 22"><path d="M12 21 C3 14 1 9 1 6.2 1 3 3.5 1 6.2 1 8.5 1 10.6 2.3 12 4.6 13.4 2.3 15.5 1 17.8 1 20.5 1 23 3 23 6.2 23 9 21 14 12 21Z" fill="'+c+'"/></svg>'}
-  function ribbon(c){return '<svg width="12" height="46" viewBox="0 0 12 46"><path d="M6 1 C12 8 0 14 6 22 C12 30 0 36 6 45" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round"/></svg>'}
-  function chip(c){return '<div style="width:9px;height:14px;background:'+c+';border-radius:2px"></div>'}
-  var N=44, forms=[hat,heart,heart,ribbon,ribbon,chip];
-  for(var i=0;i<N;i++){
-    var d=document.createElement('div'), c=pick(cols), f=pick(forms);
-    d.className='cf';
-    d.style.left=R(-4,100)+'vw';
-    d.style.setProperty('--dx',R(-70,70)+'px');
-    d.style.animationDuration=R(5.5,10)+'s';
-    d.style.animationDelay=(-R(0,10))+'s';
-    d.innerHTML=f(c);
-    var k=d.firstChild;
-    k.style.setProperty('--r0',R(-60,60)+'deg');k.style.setProperty('--r1',R(-200,200)+'deg');
-    k.style.animationDuration=R(1.2,2.8)+'s';
-    box.appendChild(d);
-  }
-  var bye=document.getElementById('bye');
-  if(bye)bye.addEventListener('change',function(){if(bye.checked)setTimeout(function(){box.innerHTML=''},700);});
-})();
 </script>
 </body>
 </html>
