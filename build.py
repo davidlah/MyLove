@@ -144,7 +144,7 @@ reveladas = sum(1 for h in HOJAS if h.get("letra"))
 
 def portada():
     acc = [k for k, h in enumerate(HOJAS, 1) if h.get("acceso")]
-    nuevo = (f'<label class="cover-new" for="p{acc[-1]}"><b>¡NUEVO!</b>Feliz no cumpleaños &rarr;</label>' if acc else "")
+    nuevo = ""
     i, spans = 0, []
     for c in NOMBRE:
         if c == " ":
@@ -178,7 +178,7 @@ def hoja(h, n):
         <div class="ornament">✦ ✦ ✦</div>"""
         pie = f"{e(h['letra'])} · {e(h['palabra'])}"
     elif h.get("acceso"):
-        head = f'<div class="tagbox"><span class="tag">✦ Carta nueva ✦</span></div><h2 class="shine">{e(h["titulo"])}</h2><div class="ornament">♥ ✦ ♥ ✦ ♥</div>'
+        head = f'<h2 class="shine">{e(h["titulo"])}</h2><div class="ornament">♥ ✦ ♥ ✦ ♥</div>'
         pie = h.get("pie", "Para ti")
     else:
         head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
