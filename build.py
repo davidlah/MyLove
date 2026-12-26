@@ -233,7 +233,7 @@ nav_sel = ",\n".join(f"#p{k}:checked ~ .controls .nav{k}" for k in range(N))
 
 acc = [i for i, h in enumerate(HOJAS, 1) if h.get("acceso")]
 btn = (
-    f'<label class="letter-btn" for="p{acc[-1]}" aria-label="Ir a la carta nueva"><b>&#9993;</b><i>Nueva</i></label>'
+    f'<label class="letter-btn" for="p{acc[-1]}" aria-label="Ir a la carta nueva"><b>&#9993;</b><i>Feliz no<br>cumpleaños</i></label>'
     if acc else ""
 )
 
