@@ -6,7 +6,7 @@
 import html, math, pathlib, re
 
 NOMBRE = "LAURA RUIZ"
-TOTAL_HOJAS = 10
+TOTAL_HOJAS = 11
 
 HOJAS = [
     {
@@ -120,6 +120,19 @@ HOJAS = [
             "Te amo con todo lo que soy y amo todo lo que eres.",
         ],
     },
+    {
+        "titulo": "Feliz no cumpleaños",
+        "pie": "Sin letra",
+        "acceso": True,
+        "parrafos": [
+            "Ya no hay letras, ya no hay palabras del día, y tampoco estás cumpliendo años. Pasó la fecha, se apagaron las velas, y aun así quiero escribirte, porque contigo nunca hizo falta una ocasión.",
+            "Estas semanas te dije que eras mi Luz, mi mujer auténtica, mi unión, mi momento de relajarme, mi adrenalina, mi compañera de ruta, mi lugar seguro y mi inspiración. Y todo eso sigue siendo cierto hoy, y lo será mañana. Las letras se acabaron, pero lo que significaban no.",
+            "Tú sigues siendo mi centro de atención, igual que ayer y que hace un mes. No por un día especial, sino porque eres la mujer que amo. Quiero hacerte feliz los 365 días del año: los días fáciles, los pesados, los de risa. Y también los días en que simplemente estés cansada y necesites que alguien te abrace sin preguntar nada.",
+            "Quiero compartir mi vida contigo, con todo lo que eso trae: lo grande, lo pequeño y lo cotidiano.",
+            "Así que esta carta no tiene letra ni palabra, ni un motivo. Solo dice lo que ya sabes: te elijo hoy, mañana y todos los días que vengan.",
+            "Te amo, Laura. Con todo lo que soy.",
+        ],
+    },
 ]
 
 # ---------------------------------------------------------------------------
@@ -163,7 +176,7 @@ def hoja(h, n):
         pie = f"{e(h['letra'])} · {e(h['palabra'])}"
     else:
         head = f'<h2>{e(h["titulo"])}</h2><div class="ornament">✦ ✦ ✦</div>'
-        pie = "Para ti"
+        pie = h.get("pie", "Para ti")
     foto = (
         f'<figure class="photo"><img src="{e(h["imagen"])}" alt="{e(h.get("alt", ""))}" loading="lazy" style="object-position:{e(h.get("foco", "50% 58%"))};aspect-ratio:{e(h.get("aspecto", "1 / 1"))}"></figure>'
         if h.get("imagen") else ""
@@ -218,10 +231,17 @@ for i, (_, _, etiqueta) in enumerate(paginas):
 flip_sel = ",\n".join(f"#p{k}:checked ~ .book .pg{j}" for k in range(N) for j in range(k))
 nav_sel = ",\n".join(f"#p{k}:checked ~ .controls .nav{k}" for k in range(N))
 
+acc = [i for i, h in enumerate(HOJAS, 1) if h.get("acceso")]
+btn = (
+    f'<label class="letter-btn" for="p{acc[-1]}" aria-label="Ir a la carta nueva"><b>&#9993;</b><i>Nueva</i></label>'
+    if acc else ""
+)
+
 plantilla = pathlib.Path(__file__).with_name("plantilla.html").read_text(encoding="utf-8")
 salida = (
     plantilla.replace("/*FLIP*/", flip_sel)
     .replace("/*NAV*/", nav_sel)
+    .replace("<!--LASTBTN-->", btn)
     .replace("<!--RADIOS-->", radios)
     .replace("<!--PAGES-->", "\n".join(pages_html))
     .replace("<!--NAVS-->", "\n".join(navs))
